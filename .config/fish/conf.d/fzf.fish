@@ -17,6 +17,42 @@ fzf --fish | source
 bind --erase ctrl-t
 bind \cf fzf-file-widget
 
+# comprun
+function _fzf_compgen_path
+    fd --hidden --exclude .git . "$argv[1]"
+end
+
+function _fzf_compgen_dir
+    fd --type=d --hidden --exclude .git . "$argv[1]"
+end
+
+function fzf_comprun
+    # Get the command name (first token on the command line)
+    set -l tokens (commandline -co)
+    set -l cmd $tokens[1]
+
+    switch $cmd
+        case cd
+            fzf --preview 'eza --tree --color=always {} | head -200' $argv
+        case export unset
+            fzf --preview 'eval "echo "$argv[1]""' $argv
+        case ssh
+            fzf --preview 'dig {}' $argv
+        case '*'
+            fzf --preview 'bat --style=numbers --color=always {} 2>/dev/null || cat {}' $argv
+    end
+end
+
+# Replaces current token with fzf selection
+function fzf_complete_custom
+    set -l selection (fzf_comprun)
+    if test -n "$selection"
+        commandline -rt "$selection"
+    end
+    commandline -f repaint
+end
+bind \cd fzf_complete_custom
+
 # fzf-git
 function __fzf_git_sh
     # Get the absolute path to the parent directory of this script (i.e. the
