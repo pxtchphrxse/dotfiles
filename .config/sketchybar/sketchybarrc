@@ -1,1 +1,108 @@
-dynamic-island-sketchybar
+#!/usr/bin/env sh
+
+source "$HOME/.config/sketchybar/colors.sh" # One Dark palette (from Ghostty)
+source "$HOME/.config/sketchybar/icons.sh"  # Icons
+
+ITEM_DIR="$HOME/.config/sketchybar/items"
+PLUGIN_DIR="$HOME/.config/sketchybar/plugins"
+
+FONT="FiraCode Nerd Font"
+PADDINGS=3
+
+# Build helper (sketchybar helper provides some mach_* APIs)
+HELPER=git.felix.helper
+killall helper 2>/dev/null
+(cd $HOME/.config/sketchybar/helper && make >/dev/null 2>&1)
+$HOME/.config/sketchybar/helper/helper $HELPER &
+
+# Bar appearance: minimal, transparent, no shadow
+sketchybar --bar height=34 \
+	color=$BAR_BG \
+	shadow=off \
+	position=top \
+	sticky=on \
+	padding_right=6 \
+	padding_left=6 \
+	corner_radius=0 \
+	y_offset=0 \
+	margin=0 \
+	notch_width=0 \
+	--default updates=when_shown \
+	icon.font="$FONT:Bold:14.0" \
+	icon.color=$ICON_COLOR \
+	icon.padding_left=$PADDINGS \
+	icon.padding_right=$PADDINGS \
+	label.font="$FONT:Semibold:12.0" \
+	label.color=$LABEL_COLOR \
+	label.padding_left=$PADDINGS \
+	label.padding_right=$PADDINGS \
+	background.padding_right=$PADDINGS \
+	background.padding_left=$PADDINGS \
+	popup.background.border_width=2 \
+	popup.background.corner_radius=6 \
+	popup.background.border_color=$POPUP_BORDER_COLOR \
+	popup.background.color=$POPUP_BACKGROUND_COLOR \
+	popup.background.shadow.drawing=off
+
+# Event from AeroSpace on focused workspace change.
+sketchybar --add event aerospace_workspace_change
+
+# Left
+source "$ITEM_DIR/apple.sh"
+source "$ITEM_DIR/spaces.sh"
+source "$ITEM_DIR/front_app.sh"
+
+# Right
+source "$ITEM_DIR/battery.sh"
+source "$ITEM_DIR/calendar.sh"
+source "$ITEM_DIR/layout.sh" # keyboard layout (im-select)
+source "$ITEM_DIR/mic.sh"
+
+# Compile and run the event-driven CoreAudio microphone listener.
+MIC_LISTENER_SOURCE="$PLUGIN_DIR/mic_listener.swift"
+MIC_LISTENER_BIN="$HOME/.cache/sketchybar/mic_listener"
+MIC_LISTENER_PID_FILE="/tmp/sketchybar-mic-listener.pid"
+mkdir -p "$HOME/.cache/sketchybar"
+
+if [ ! -x "$MIC_LISTENER_BIN" ] || [ "$MIC_LISTENER_SOURCE" -nt "$MIC_LISTENER_BIN" ]; then
+	/usr/bin/swiftc -O "$MIC_LISTENER_SOURCE" -o "$MIC_LISTENER_BIN"
+fi
+
+for MIC_PID_FILE in /tmp/sketchybar-mic-watcher.pid "$MIC_LISTENER_PID_FILE"; do
+	if [ -r "$MIC_PID_FILE" ]; then
+		read -r MIC_PID < "$MIC_PID_FILE"
+		kill "$MIC_PID" 2>/dev/null
+	fi
+done
+
+if [ -x "$MIC_LISTENER_BIN" ]; then
+	nohup "$MIC_LISTENER_BIN" >/dev/null 2>&1 &
+	printf '%s\n' "$!" > "$MIC_LISTENER_PID_FILE"
+fi
+
+# Separate the left and right sections with independent One Dark surfaces.
+sketchybar --add bracket left_group apple.logo '/space\..*/' front_app \
+	--set left_group \
+	background.drawing=on \
+	background.color=$SURFACE \
+	background.height=28 \
+	background.corner_radius=8 \
+	background.padding_left=8 \
+	background.padding_right=8
+
+sketchybar --add bracket right_group battery calendar layout mic \
+	--set right_group \
+	background.drawing=on \
+	background.color=$SURFACE \
+	background.height=28 \
+	background.corner_radius=8 \
+	background.padding_left=8 \
+	background.padding_right=8
+
+############## FINALIZING THE SETUP ##############
+# Force an initial render with the current AeroSpace workspace.
+FOCUSED_WORKSPACE=$(aerospace list-workspaces --focused 2>/dev/null)
+sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE="$FOCUSED_WORKSPACE"
+sketchybar --update
+
+echo "sketchybar configuration loaded.."

@@ -1,26 +1,30 @@
 #!/usr/bin/env sh
 
-# Color Palette
-BLACK=0xff181926
-WHITE=0xffcad3f5
-RED=0xffed8796
-GREEN=0xffa6da95
-BLUE=0xff8aadf4
-YELLOW=0xffeed49f
-ORANGE=0xfff5a97f
-MAGENTA=0xffc6a0f6
-GREY=0xff939ab7
-TRANSPARENT=0x00000000
+# One Dark palette (synced with .config/ghostty/config)
+BLACK=0xff4c566a     # palette 0  - comment grey
+RED=0xffef596f       # palette 1
+GREEN=0xff89ca78     # palette 2
+YELLOW=0xffe5c07b    # palette 3
+BLUE=0xff61afef      # palette 4
+MAGENTA=0xffd55fde   # palette 5
+CYAN=0xff2bbac5      # palette 6
+WHITE=0xffabb2bf     # palette 7  - foreground
+ORANGE=0xffe5c07b    # same as yellow, kept for naming consistency
+GREY=0xff4c566a      # alias for BLACK
+
+# Base surfaces
+# Keep only the left/right bracket surfaces visible; the center stays transparent.
+BAR_BG=0x00000000
+SURFACE=0xff1e222a         # one dark surface, for popups/accents
+SURFACE_ALT=0xff2a2f3a     # slightly lighter, for selected state
 
 # General bar colors
-BAR_COLOR=0x00FFFFFF #$GREY # Grey bar
-ICON_COLOR=$WHITE # Color of all icons
-LABEL_COLOR=$WHITE # Color of all labels
+ICON_COLOR=$WHITE
+LABEL_COLOR=$WHITE
 
-POPUP_BACKGROUND_COLOR=$BLACK
-POPUP_BORDER_COLOR=$WHITE
+POPUP_BACKGROUND_COLOR=0xee1e222a
+POPUP_BORDER_COLOR=0xff4c566a
 
-SHADOW_COLOR=$BLACK
-
-# Item specific special colors
-SPOTIFY_GREEN=$GREEN
+# Item accents
+ACCENT=$BLUE
+DIM=0xff6b7385             # dimmed foreground for inactive state

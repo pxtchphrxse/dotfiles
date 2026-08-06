@@ -1,20 +1,19 @@
 #!/usr/bin/env sh
 
 sketchybar \
-    --add event layout_changed AppleSelectedInputSourcesChangedNotification \
+    --add event keyboard_layout_changed AppleSelectedInputSourcesChangedNotification \
     --add item layout right \
     --set layout \
     updates=on \
     script="$PLUGIN_DIR/im-select.sh" \
-    label.color=0xFFFFFFFF \
-    label.font="JetBrains Mono:BOLD:13.0" \
-    background.color=0xFF000000 \
-    background.height=24 \
-    background.corner_radius=4 \
+    label.color=$WHITE \
+    label.font="$FONT:Semibold:12.0" \
+    background.padding_left=6 \
+    background.padding_right=6 \
     label.padding_left=0 \
-    label.padding_right=9 \
     icon="󰙩" \
-    icon.font.size=16.0 \
-    icon.padding_left=8 \
+    icon.font.size=14.0 \
+    icon.color=$YELLOW \
+    icon.padding_left=0 \
     icon.padding_right=4 \
-    --subscribe layout layout_changed
+    --subscribe layout keyboard_layout_changed

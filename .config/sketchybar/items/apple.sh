@@ -6,16 +6,10 @@ POPUP_CLICK_SCRIPT="sketchybar --set \$NAME popup.drawing=toggle"
 sketchybar --add item           apple.logo left                             \
                                                                             \
            --set apple.logo     icon=$APPLE                                 \
-                                icon.font="$FONT:Black:12.0"                \
-                                icon.color=0xFF1F1F1F                          \
-                                icon.width=24 \
-                                icon.align=center \
-                                icon.background.drawing=on \
-                                icon.background.height=24 \
-                                icon.background.color=0xFFFFFFFF \
-                                icon.background.corner_radius=24 \
-                                background.padding_left=-8                  \
-                                background.padding_right=10                 \
+                                icon.font="$FONT:Bold:14.0"                 \
+                                icon.color=$WHITE                           \
+                                background.padding_left=6                   \
+                                background.padding_right=4                  \
                                 label.drawing=off                           \
                                 click_script="$POPUP_CLICK_SCRIPT"          \
                                                                             \
@@ -29,7 +23,7 @@ sketchybar --add item           apple.logo left                             \
            --set apple.activity icon=$ACTIVITY                              \
                                 label="Activity"                            \
                                 click_script="open -a 'Activity Monitor';
-                                              $POPUP_OFF"\
+                                              $POPUP_OFF"                   \
                                                                             \
            --add item           apple.lock popup.apple.logo                 \
            --set apple.lock     icon=$LOCK                                  \

@@ -1,6 +1,11 @@
 start-at-login = true
 
-after-startup-command = []
+after-startup-command = ['exec-and-forget sketchybar']
+
+# Notify SketchyBar when the focused AeroSpace workspace changes.
+exec-on-workspace-change = ['/bin/bash', '-c',
+  'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE'
+]
 
 enable-normalization-flatten-containers = true
 enable-normalization-opposite-orientation-for-nested-containers = true
@@ -29,7 +34,8 @@ inner.horizontal = 6
 inner.vertical = 6
 outer.left = 6
 outer.bottom = 6
-outer.top = 6
+# Keep tiled windows below the 34px SketchyBar.
+outer.top = 40
 outer.right = 6
 
 # Normal Mode

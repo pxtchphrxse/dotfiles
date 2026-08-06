@@ -1,5 +1,20 @@
-if [ "$SELECTED" == "true" ]; then
-	sketchybar --set "space.$SID" label.color=0xFFFFFFFF label.background.color=0xFF0F0F0F
+#!/usr/bin/env sh
+
+source "$HOME/.config/sketchybar/colors.sh"
+
+# Each space.$sid item runs this when aerospace_workspace_change fires.
+# FOCUSED_WORKSPACE is provided by AeroSpace's exec-on-workspace-change callback.
+SID="$1"
+
+if [ "$FOCUSED_WORKSPACE" = "$SID" ]; then
+	sketchybar --set "$NAME" \
+		label.color=$WHITE \
+		label.background.color=$SURFACE_ALT \
+		label.background.corner_radius=4 \
+		label.background.height=20 \
+		label.background.drawing=on
 else
-	sketchybar --set "space.$SID" label.color=0xFF0F0F0F label.background.color=0xFFFFFFFF
+	sketchybar --set "$NAME" \
+		label.color=$DIM \
+		label.background.drawing=off
 fi
