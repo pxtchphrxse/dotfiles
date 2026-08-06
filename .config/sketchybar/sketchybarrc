@@ -56,6 +56,8 @@ source "$ITEM_DIR/front_app.sh"
 source "$ITEM_DIR/battery.sh"
 source "$ITEM_DIR/calendar.sh"
 source "$ITEM_DIR/layout.sh" # keyboard layout (im-select)
+source "$ITEM_DIR/network.sh"
+source "$ITEM_DIR/volume.sh"
 source "$ITEM_DIR/mic.sh"
 
 # Compile and run the event-driven CoreAudio microphone listener.
@@ -90,7 +92,7 @@ sketchybar --add bracket left_group apple.logo '/space\..*/' front_app \
 	background.padding_left=8 \
 	background.padding_right=8
 
-sketchybar --add bracket right_group battery calendar layout mic \
+sketchybar --add bracket right_group battery calendar layout network volume mic \
 	--set right_group \
 	background.drawing=on \
 	background.color=$SURFACE \
