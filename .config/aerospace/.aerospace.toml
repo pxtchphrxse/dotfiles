@@ -155,6 +155,9 @@ run = "move-node-to-workspace 10"
 [[on-window-detected]]
 if.app-id = 'com.apple.ActivityMonitor'
 run = 'layout floating'
+[[on-window-detected]]
+if.app-name-regex-substring = 'YouTube\sMusic'
+run = 'layout floating'
 
 [workspace-to-monitor-force-assignment]
 1 = 'main'
