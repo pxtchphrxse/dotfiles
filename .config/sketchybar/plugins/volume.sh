@@ -20,6 +20,6 @@ if [ "$MUTED" = "true" ] || [ "$VOLUME" = "0" ]; then
 else
 	sketchybar --set "$NAME" \
 		icon="$OUTPUT_VOLUME" \
-		icon.color=$CYAN \
+		icon.color=$MAGENTA \
 		label="$VOLUME%"
 fi

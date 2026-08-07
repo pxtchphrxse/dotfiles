@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 
 sketchybar -m --add item battery right \
-	--set battery update_freq=30 \
+	--set battery update_freq=10 \
 	script="$PLUGIN_DIR/power.sh" \
 	icon=􀛨 \
 	icon.color=$GREEN \
@@ -11,4 +11,4 @@ sketchybar -m --add item battery right \
 	label.padding_left=4 \
 	background.padding_left=8 \
 	background.padding_right=6 \
-	--subscribe battery power_source_change
+	--subscribe battery power_source_change system_woke

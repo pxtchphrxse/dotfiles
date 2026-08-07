@@ -7,7 +7,7 @@ sketchybar \
 		update_freq=10 \
 		script="$PLUGIN_DIR/volume.sh" \
 		icon.font="$FONT:Bold:14.0" \
-		icon.color=$CYAN \
+		icon.color=$MAGENTA \
 		icon.padding_left=0 \
 		icon.padding_right=4 \
 		label.font="$FONT:Semibold:12.0" \
