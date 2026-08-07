@@ -9,12 +9,6 @@ PLUGIN_DIR="$HOME/.config/sketchybar/plugins"
 FONT="FiraCode Nerd Font"
 PADDINGS=3
 
-# Build helper (sketchybar helper provides some mach_* APIs)
-HELPER=git.felix.helper
-killall helper 2>/dev/null
-(cd $HOME/.config/sketchybar/helper && make >/dev/null 2>&1)
-$HOME/.config/sketchybar/helper/helper $HELPER &
-
 # Bar appearance: minimal, transparent, no shadow
 sketchybar --bar height=34 \
 	color=$BAR_BG \
