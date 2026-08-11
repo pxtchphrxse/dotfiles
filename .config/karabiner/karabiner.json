@@ -194,6 +194,17 @@
           }
         ]
       },
+      "devices": [
+        {
+          "identifiers": {
+            "is_keyboard": true,
+            "is_virtual_device": true,
+            "product_id": 591,
+            "vendor_id": 1452
+          },
+          "ignore": true
+        }
+      ],
       "fn_function_keys": [
         {
           "from": {
