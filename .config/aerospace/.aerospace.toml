@@ -34,8 +34,8 @@ inner.horizontal = 6
 inner.vertical = 6
 outer.left = 6
 outer.bottom = 6
-# Keep tiled windows below the 34px SketchyBar.
-outer.top = 40
+# Add a small breathing gap below the 34px SketchyBar.
+outer.top = 6
 outer.right = 6
 
 # Normal Mode
