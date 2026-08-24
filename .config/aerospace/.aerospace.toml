@@ -34,8 +34,8 @@ inner.horizontal = 6
 inner.vertical = 6
 outer.left = 6
 outer.bottom = 6
-# Add a small breathing gap below the 34px SketchyBar.
-outer.top = 6
+# Per-monitor top gap: built-in has a visible menu bar, external monitors don't.
+outer.top = [{ monitor."Built-in Retina Display" = 6 }, 40]
 outer.right = 6
 
 # Normal Mode
