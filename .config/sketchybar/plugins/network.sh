@@ -53,6 +53,12 @@ case "$PORT_LOWER" in
 				icon.color=$CYAN \
 				label="$SSID" \
 				label.drawing=on
+		elif /sbin/ifconfig "$INTERFACE" 2>/dev/null | /usr/bin/grep -q "inet "; then
+			# Connected, but macOS (Sequoia+) redacts the SSID through these CLI tools.
+			sketchybar --set "$NAME" \
+				icon="$NETWORK_WIFI" \
+				icon.color=$CYAN \
+				label.drawing=off
 		else
 			sketchybar --set "$NAME" \
 				icon="$NETWORK_OFFLINE" \
