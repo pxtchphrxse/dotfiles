@@ -74,6 +74,9 @@ alt-8 = 'workspace 8'
 alt-9 = 'workspace 9'
 alt-0 = 'workspace 10'
 
+# Toggle microphone mute (mirrors skhd/kanata hyper-0)
+cmd-ctrl-alt-shift-0 = 'exec-and-forget sketchybar --trigger toggle_mic'
+
 ctrl-cmd-left = 'workspace --wrap-around prev'
 ctrl-cmd-right = 'workspace --wrap-around next'
 
