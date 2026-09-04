@@ -76,6 +76,21 @@ if [ -x "$MIC_LISTENER_BIN" ]; then
 	printf '%s\n' "$!" > "$MIC_LISTENER_PID_FILE"
 fi
 
+# HUD island: a second sketchybar instance that draws volume/brightness/mic and
+# now-playing overlays at the top of the screen. It reads its own config from
+# ~/.config/sketchybar-hud (sketchybar derives both the mach service name and
+# the config directory from argv[0], so the two bars are fully independent).
+if command -v sketchybar-hud >/dev/null 2>&1; then
+	pkill -x sketchybar-hud 2>/dev/null
+	# Wait for the old instance to drop its mach service before the new one
+	# tries to register the same name.
+	for _ in 1 2 3 4 5; do
+		pgrep -x sketchybar-hud >/dev/null 2>&1 || break
+		sleep 0.1
+	done
+	nohup sketchybar-hud >/dev/null 2>&1 &
+fi
+
 # Separate the left and right sections with independent One Dark surfaces.
 sketchybar --add bracket left_group apple.logo '/space\..*/' front_app \
 	--set left_group \

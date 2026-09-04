@@ -1,0 +1,85 @@
+#!/usr/bin/env sh
+
+# HUD island — a second sketchybar instance that replaces the macOS volume /
+# brightness overlay with a notch-style island at the top of the screen.
+#
+# It runs from the `sketchybar-hud` symlink to the sketchybar binary; sketchybar
+# derives both its mach service name and its config directory from argv[0], so
+# this bar is completely independent of the main bar in ~/.config/sketchybar.
+#
+# Started from the main sketchybarrc. Tunables live in config.sh.
+
+source "$HOME/.config/sketchybar-hud/config.sh"
+source "$HOME/.config/sketchybar-hud/colors.sh"
+
+mkdir -p "$HUD_CACHE_DIR"
+printf '0\n' > "$HUD_CACHE_DIR/generation"
+printf 'closed\n' > "$HUD_CACHE_DIR/state"
+date +%s > "$HUD_CACHE_DIR/started"
+rm -f "$HUD_CACHE_DIR/music_track" "$HUD_CACHE_DIR/music_state"
+
+# The bar sits CORNER_RADIUS points above the screen edge, so an idle height of
+# exactly CORNER_RADIUS puts all of it off screen. Growing the height is what
+# makes the island appear to slide out of the top edge.
+"$HUD_BIN" --bar height="$HUD_CORNER_RADIUS" \
+	color="$HUD_BG" \
+	position=top \
+	sticky=on \
+	topmost=on \
+	show_in_fullscreen=on \
+	shadow=off \
+	blur_radius=0 \
+	corner_radius="$HUD_CORNER_RADIUS" \
+	y_offset="-$HUD_CORNER_RADIUS" \
+	margin=0 \
+	padding_left=0 \
+	padding_right=0 \
+	notch_width=0 \
+	display="$HUD_DISPLAY" \
+	--default updates=on
+
+source "$HUD_ITEM_DIR/island.sh"
+
+# Measure the screen before anything is drawn, while the bar still spans it.
+source "$HUD_PLUGIN_DIR/island.sh"
+hud_cache_screen_width
+
+# Listeners live at `left` with zero width so they never take part in centring
+# the island's own items.
+hud_listener() {
+	_name=$1
+	_script=$2
+	shift 2
+	"$HUD_BIN" --add item "$_name" left \
+		--set "$_name" width=0 \
+		icon.drawing=off \
+		label.drawing=off \
+		background.drawing=off \
+		updates=on \
+		script="$_script" \
+		--subscribe "$_name" "$@"
+}
+
+[ "$HUD_VOLUME_ENABLED" = "1" ] &&
+	hud_listener hud.on_volume "$HUD_PLUGIN_DIR/volume.sh" volume_change
+
+[ "$HUD_BRIGHTNESS_ENABLED" = "1" ] &&
+	hud_listener hud.on_brightness "$HUD_PLUGIN_DIR/brightness.sh" brightness_change
+
+# mic_input_volume_change is raised by plugins/mic_listener.swift in the main
+# config, which fires this instance as well as the main bar.
+[ "$HUD_MIC_ENABLED" = "1" ] && {
+	"$HUD_BIN" --add event mic_input_volume_change
+	hud_listener hud.on_mic "$HUD_PLUGIN_DIR/mic.sh" mic_input_volume_change
+}
+
+[ "$HUD_MUSIC_ENABLED" = "1" ] &&
+	hud_listener hud.on_music "$HUD_PLUGIN_DIR/music.sh" media_change
+
+hud_listener hud.on_display "$HUD_PLUGIN_DIR/display.sh" display_change
+
+# Park the island collapsed and off screen.
+"$HUD_BIN" --bar margin="$(hud_margin_for "$HUD_WIDTH_COLLAPSED")"
+"$HUD_BIN" --update
+
+echo "sketchybar-hud island loaded.."

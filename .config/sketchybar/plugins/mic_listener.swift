@@ -93,13 +93,25 @@ final class MicInputListener {
     deviceAddresses.removeAll()
   }
 
+  // Both bars listen for this event: the main bar owns the menu bar item, the
+  // sketchybar-hud instance owns the island overlay. Either may be absent.
+  private static let binaryDirectories = ["/opt/homebrew/bin", "/usr/local/bin"]
+  private static let targets = ["sketchybar", "sketchybar-hud"]
+
   private func triggerSketchyBar() {
-    let candidates = ["/opt/homebrew/bin/sketchybar", "/usr/local/bin/sketchybar"]
-    let executable = candidates.first { FileManager.default.isExecutableFile(atPath: $0) } ?? "sketchybar"
-    let process = Process()
-    process.executableURL = URL(fileURLWithPath: executable)
-    process.arguments = ["--trigger", "mic_input_volume_change"]
-    try? process.run()
+    for target in MicInputListener.targets {
+      let candidates = MicInputListener.binaryDirectories.map { "\($0)/\(target)" }
+      guard let executable = candidates.first(where: {
+        FileManager.default.isExecutableFile(atPath: $0)
+      }) else {
+        continue
+      }
+
+      let process = Process()
+      process.executableURL = URL(fileURLWithPath: executable)
+      process.arguments = ["--trigger", "mic_input_volume_change"]
+      try? process.run()
+    }
   }
 }
 
