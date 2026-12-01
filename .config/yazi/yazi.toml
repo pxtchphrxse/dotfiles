@@ -1,8 +1,8 @@
 [plugin]
 prepend_preloaders = [
   # Replace magick, image, video with mediainfo
-  { mime = "{audio,video,image}/*", run = "mediainfo" },
-  { mime = "application/subrip", run = "mediainfo" },
+  # { mime = "{audio,video,image}/*", run = "mediainfo" },
+  # { mime = "application/subrip", run = "mediainfo" },
   # duckdb
   { url = "*.csv", run = "duckdb", multi = false },
   { url = "*.tsv", run = "duckdb", multi = false },
@@ -14,8 +14,8 @@ prepend_preloaders = [
 prepend_previewers = [
   { url = "*.md", run = "glow" },
   # Replace magick, image, video with mediainfo
-  { mime = "{audio,video,image}/*", run = "mediainfo" },
-  { mime = "application/subrip", run = "mediainfo" },
+  # { mime = "{audio,video,image}/*", run = "mediainfo" },
+  # { mime = "application/subrip", run = "mediainfo" },
   # Archive previewer
   { mime = "application/*zip", run = "ouch" },
   { mime = "application/x-tar", run = "ouch" },
@@ -34,7 +34,7 @@ prepend_previewers = [
   { url = "*.db", run = "duckdb" },
   { url = "*.duckdb", run = "duckdb" },
   # Preview directory tree with eza
-  { url = "*/", run = 'piper -- eza -TL=3 --color=always --icons=always --group-directories-first --no-quotes "$1"' },
+  # { url = "*/", run = 'piper -- eza -TL=3 --color=always --icons=always --group-directories-first --no-quotes "$1"' },
 ]
 append_previewers = [{ mime = "*/*", run = "hexyl" }]
 
